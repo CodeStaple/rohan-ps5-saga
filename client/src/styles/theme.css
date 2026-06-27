@@ -1,0 +1,287 @@
+:root {
+  --void: #04060f;
+  --void-2: #070b1a;
+  --panel: rgba(14, 21, 43, 0.55);
+  --panel-solid: #0b1124;
+  --frost: rgba(190, 226, 255, 0.08);
+  --line: rgba(120, 200, 255, 0.18);
+
+  --ice: #8fe3ff;
+  --ice-strong: #36c8ff;
+  --aurora: #67ffd0;
+  --violet: #a779ff;
+  --gold: #f7c96b;
+  --blood: #ff5a6e;
+
+  --text: #eaf4ff;
+  --text-dim: #9fb2d6;
+  --text-faint: #61719a;
+
+  --glow-ice: 0 0 24px rgba(54, 200, 255, 0.45);
+  --glow-gold: 0 0 22px rgba(247, 201, 107, 0.4);
+  --glow-violet: 0 0 26px rgba(167, 121, 255, 0.4);
+
+  --font-saga: "Cinzel", serif;
+  --font-tech: "Orbitron", sans-serif;
+  --font-body: "Rajdhani", sans-serif;
+
+  --maxw: 1180px;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-saga);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: var(--ice);
+  text-decoration: none;
+}
+
+.eyebrow {
+  font-family: var(--font-tech);
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  font-size: 0.72rem;
+  color: var(--ice-strong);
+  font-weight: 600;
+}
+
+.section {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 120px 28px;
+  z-index: 2;
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  background: linear-gradient(120deg, #fff 10%, var(--ice) 55%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lede {
+  color: var(--text-dim);
+  font-size: 1.18rem;
+  max-width: 64ch;
+}
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* --- Aurora / starfield background --- */
+.cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(103, 255, 208, 0.12), transparent 60%),
+    radial-gradient(1000px 800px at 10% 10%, rgba(167, 121, 255, 0.14), transparent 55%),
+    linear-gradient(180deg, var(--void) 0%, var(--void-2) 60%, var(--void) 100%);
+}
+
+.aurora-band {
+  position: absolute;
+  width: 160%;
+  height: 460px;
+  left: -30%;
+  filter: blur(60px);
+  opacity: 0.5;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.aurora-band.one {
+  top: -120px;
+  background: linear-gradient(90deg, transparent, var(--aurora), var(--ice-strong), transparent);
+}
+
+.aurora-band.two {
+  top: 40%;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--ice), transparent);
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+
+.aurora-band.three {
+  top: 75%;
+  background: linear-gradient(90deg, transparent, var(--ice-strong), var(--aurora), transparent);
+  animation-duration: 34s;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 60%, #cfe9ff, transparent),
+    radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+    radial-gradient(2px 2px at 85% 20%, #bfe0ff, transparent),
+    radial-gradient(1px 1px at 55% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 12% 70%, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 600px 600px;
+  opacity: 0.5;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-6%) rotate(-2deg);
+  }
+  to {
+    transform: translateX(6%) rotate(2deg);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.65;
+  }
+}
+
+/* --- Buttons --- */
+.btn {
+  font-family: var(--font-tech);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 14px 28px;
+  cursor: pointer;
+  color: var(--text);
+  background: rgba(13, 22, 46, 0.7);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--ice-strong);
+  box-shadow: var(--glow-ice);
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--ice-strong), var(--violet));
+  border: none;
+  color: #04101f;
+  font-weight: 800;
+  box-shadow: var(--glow-ice);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 34px rgba(54, 200, 255, 0.7);
+}
+
+.btn-gold {
+  background: linear-gradient(120deg, var(--gold), #ffb14e);
+  border: none;
+  color: #2a1a02;
+  font-weight: 800;
+  box-shadow: var(--glow-gold);
+}
+
+/* --- Rune divider --- */
+.rune-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+  color: var(--ice);
+  opacity: 0.7;
+}
+
+.rune-divider .line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+.rune-divider .runes {
+  font-family: var(--font-saga);
+  letter-spacing: 0.5em;
+  font-size: 1.1rem;
+  text-shadow: var(--glow-ice);
+}
+
+/* --- Utility --- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ice);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: rgba(10, 18, 38, 0.6);
+}
+
+.grid {
+  display: grid;
+  gap: 22px;
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+  .section {
+    padding: 80px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-band,
+  .stars {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
